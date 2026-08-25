@@ -1,76 +1,59 @@
 # JavaScript to TypeScript Migration Project
 
-Progressive migration of 219 JS/JSX files to TypeScript in Apache Superset frontend.
+Historical record of the progressive migration of the Apache Superset frontend
+from JavaScript to TypeScript. The migration is effectively complete: no `.js`
+or `.jsx` application source remains under `superset-frontend/src`,
+`superset-frontend/packages` or `superset-frontend/plugins`.
 
 ## 📁 Project Documentation
 
-- **[AGENT.md](./AGENT.md)** - Complete technical migration guide for agents (includes type reference, patterns, validation)
+- **[AGENT.md](./AGENT.md)** - Technical migration guide for agents (type reference, patterns, validation)
 - **[COORDINATOR.md](./COORDINATOR.md)** - Strategic workflow for coordinators (file selection, task management, integration)
 
-## 🎯 Quick Start
-
-**For Agents:** Read [AGENT.md](./AGENT.md) for complete migration instructions
-**For Coordinators:** Read [COORDINATOR.md](./COORDINATOR.md) for workflow and [AGENT.md](./AGENT.md) for supervision
+Both documents were written while the migration was in progress and name files
+that have since been converted or removed. Treat them as reference material for
+the conversion technique, not as an inventory of work left to do.
 
 **Command:** `/js-to-ts <filename>` - See [../../commands/js-to-ts.md](../../commands/js-to-ts.md)
 
-## 📊 Migration Progress
+## 📊 Migration Status
 
-**Scope**: 219 files total (112 JS + 107 JSX)
-- Production files: 139 (63%)  
-- Test files: 80 (37%)
+Measured with:
 
-**Strategy**: Leaf-first migration with dependency-aware coordination
+```bash
+find superset-frontend/src superset-frontend/packages superset-frontend/plugins \
+  -name node_modules -prune -o \( -name '*.js' -o -name '*.jsx' \) -print
+```
 
-### Completed Migrations ✅
+Result: 6 `.js` files, 0 `.jsx` files. None of them are application source:
 
-1. **roundDecimal** - `plugins/legacy-plugin-chart-map-box/src/utils/roundDecimal.js`
-   - Migrated core + test files
-   - Added proper TypeScript function signature with optional precision parameter
-   - All tests pass
+- `packages/superset-ui-core/__mocks__/mockExportString.js`
+- `packages/superset-ui-core/__mocks__/mockExportObject.js`
+- `packages/generator-superset/jest.config.js`
+- `packages/generator-superset/generators/app/index.js`
+- `packages/generator-superset/generators/plugin-chart/index.js`
+- `packages/generator-superset/generators/plugin-chart/templates/test/__mocks__/mockExportString.js`
 
-2. **timeGrainSqlaAnimationOverrides** - `src/explore/controlPanels/timeGrainSqlaAnimationOverrides.js`
-   - Migrated to TypeScript with ControlPanelState and Dataset types
-   - Added TimeGrainOverrideState interface for return type
-   - Used type guards for safe property access
+The two Jest mocks intentionally stay JavaScript, and `generator-superset` is a
+Yeoman generator that runs on Node rather than being bundled into the app. There
+is no committed plan to convert them; doing so would be an aspiration, not
+scheduled work.
 
-3. **DebouncedMessageQueue** - `src/utils/DebouncedMessageQueue.js`
-   - Migrated to TypeScript with proper generics
-   - Created DebouncedMessageQueueOptions interface
-   - **CREATED test file** with 4 comprehensive test cases
-   - Excellent class property typing with private/readonly modifiers
+Because the counts above are measured rather than tracked, re-run the command
+instead of trusting any number written down here.
 
-**Files Migrated**: 3/219 (1.4%)
-**Tests Created**: 2 (roundDecimal had existing, DebouncedMessageQueue created)
+## 📈 Migration Standards
 
-### Next Candidates (Leaf Nodes) 🎯
+Any remaining or future conversion is expected to keep the gates the original
+migration used:
 
-**Identified leaf files with no JS/JSX dependencies:**
-- `src/utils/hostNamesConfig.js` - Domain configuration utility
-- `src/explore/controlPanels/Separator.js` - Control panel configuration  
-- `src/middleware/loggerMiddleware.js` - Logging middleware
-
-**Migration Quality**: All completed migrations have:
-- ✅ Zero `any` types
-- ✅ Proper TypeScript compilation
-- ✅ ESLint validation passed
-- ✅ Test coverage (created where missing)
+- `npm run type` passes after each file
+- No `any` types introduced
+- All imports properly typed
+- ESLint validation passes
+- Test coverage preserved, and added where a converted file had none
 
 ---
 
-## 📈 Success Metrics
-
-**Per-File Gates**:
-- ✅ `npm run type` passes after each migration
-- ✅ Zero `any` types introduced  
-- ✅ All imports properly typed
-- ✅ Types filed in correct hierarchy
-
-**Overall Progress**:
-- **Automatic Integration Rate**: 100% (3/3 migrations required no coordinator fixes)
-- **Test Coverage**: Improved (1 new test file created)
-- **Type Safety**: Enhanced with proper interfaces and generics
-
----
-
-*This is a claudette-managed progressive refactor. All documentation and coordination resources are organized under `.claude/projects/js-to-ts/`*
+*This is a claudette-managed refactor. Documentation and coordination resources
+are organized under `.claude/projects/js-to-ts/`.*

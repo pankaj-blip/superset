@@ -297,6 +297,10 @@ Send to: security@apache.org
 
 ## Issue Labels
 
+The label set is large and evolves over time. The authoritative list is the
+[repository labels page](https://github.com/apache/superset/labels) - check
+there rather than assuming a label exists. Commonly used conventions:
+
 ### Priority Labels
 
 - `P0`: Critical - System unusable
@@ -306,65 +310,66 @@ Send to: security@apache.org
 
 ### Type Labels
 
-- `bug`: Something isn't working
-- `feature`: New feature request
-- `enhancement`: Improvement to existing feature
-- `documentation`: Documentation improvements
-- `question`: Question about usage
+- `#bug`: Something isn't working (with more specific variants such as
+  `#bug:regression` and `#bug:performance`)
+- `feature-request`: New feature request
+- `enhancement:request`: Improvement to existing feature
+- `doc`: Documentation improvements
 
 ### Component Labels
 
 - `dashboard`: Dashboard functionality
 - `sqllab`: SQL Lab
 - `explore`: Chart builder
-- `visualization`: Chart types
+- `viz:charts`: Chart types
 - `api`: REST API
-- `security`: Security related
 
 ### Status Labels
 
-- `needs-triage`: Awaiting review
-- `confirmed`: Bug confirmed
-- `in-progress`: Being worked on
-- `blocked`: Blocked by dependency
-- `stale`: No activity for 30+ days
+- `need:more-info`: Waiting on the reporter for details
+- `inactive`, `stale`: Long-running issues with no recent activity
+
+There are no `needs-triage`, `confirmed`, `in-progress` or `blocked` labels.
+Issue state is tracked through assignees, linked PRs and comments instead.
 
 ## Issue Lifecycle
+
+Triage is manual. No bot labels issues by topic or advances them through states.
 
 ### 1. Creation
 
 - User creates issue with template
-- Auto-labeled as `needs-triage`
+- A workflow (`.github/workflows/issue-creation.yml`) adds an org label based on
+  the author's public GitHub org membership; no other label is applied
+  automatically
 
 ### 2. Triage
 
-- Maintainer reviews within 7 days
-- Labels applied (priority, type, component)
+- A maintainer reviews the issue when one picks it up; there is no guaranteed
+  response time
+- Labels applied by hand (priority, type, component)
 - Questions asked if needed
 
 ### 3. Confirmation
 
-- Bug reproduced or feature discussed
-- Label changed to `confirmed`
-- Assigned to milestone if applicable
+- Bug reproduced or feature discussed in the issue thread
+- Assigned to a milestone if applicable
 
 ### 4. Development
 
-- Contributor claims issue
-- Label changed to `in-progress`
-- PR linked to issue
+- Contributor claims the issue in a comment
+- PR opened and linked to the issue
 
 ### 5. Resolution
 
-- PR merged
-- Issue auto-closed
+- PR merged and the issue auto-closed by the linked PR
 - Or manually closed with explanation
 
 ## Following Up
 
 ### If No Response
 
-After 7 days without response:
+Issues can sit untriaged indefinitely. If yours has had no response for a while:
 
 ```markdown
 @apache/superset-committers This issue hasn't been triaged yet.
@@ -380,9 +385,12 @@ Here's additional debugging information: [details]
 
 ### Issue Staleness
 
-- Bot marks stale after 30 days of inactivity
-- Closes after 7 more days without activity
-- To keep open: Comment with updates
+There is currently no stale bot: nothing marks issues stale or closes them for
+inactivity. `.github/stale.yml` is still checked in and configures probot/stale
+(a 60-day stale window, closing 7 days later), but that app is not installed and
+no workflow in `.github/workflows/` implements the behaviour. Whether to remove
+the config or install a stale bot is an open maintainer decision. The `inactive`
+and `stale` labels exist but are applied by hand.
 
 ## Tips for Success
 
